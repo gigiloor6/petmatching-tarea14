@@ -9,7 +9,17 @@ const path = require('path');
 //    la carpeta /uploads como antes, para que puedas seguir desarrollando.
 // Usa el fetch nativo de Node 18+, no necesita paquetes extra.
 
-const SUPABASE_URL   = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+/**
+ * Quita las barras finales de una URL sin usar expresiones regulares, para
+ * evitar el retroceso superlineal (RC-014, regla S8786 de SonarQube).
+ */
+function quitarBarrasFinales(texto) {
+  let fin = texto.length;
+  while (fin > 0 && texto[fin - 1] === '/') fin--;
+  return texto.slice(0, fin);
+}
+
+const SUPABASE_URL   = quitarBarrasFinales(process.env.SUPABASE_URL || '');
 const SUPABASE_KEY   = process.env.SUPABASE_SERVICE_KEY || '';
 const BUCKET         = process.env.SUPABASE_BUCKET || 'petmatch';
 const supabaseListo  = !!(SUPABASE_URL && SUPABASE_KEY);
@@ -75,4 +85,4 @@ async function subirImagen(archivo, prefijo, usuarioId, urlBase) {
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${nombre}`;
 }
 
-module.exports = { subirImagen };
+module.exports = { subirImagen, quitarBarrasFinales };
