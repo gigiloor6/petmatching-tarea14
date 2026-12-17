@@ -9,7 +9,17 @@ const path = require('path');
 //    la carpeta /uploads como antes, para que puedas seguir desarrollando.
 // Usa el fetch nativo de Node 18+, no necesita paquetes extra.
 
-const SUPABASE_URL   = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+/**
+ * Quita las barras finales de una URL sin usar expresiones regulares, para
+ * evitar el retroceso superlineal (RC-014, regla S8786 de SonarQube).
+ */
+function quitarBarrasFinales(texto) {
+  let fin = texto.length;
+  while (fin > 0 && texto[fin - 1] === '/') fin--;
+  return texto.slice(0, fin);
+}
+
+const SUPABASE_URL   = quitarBarrasFinales(process.env.SUPABASE_URL || '');
 const SUPABASE_KEY   = process.env.SUPABASE_SERVICE_KEY || '';
 const BUCKET         = process.env.SUPABASE_BUCKET || 'petmatch';
 const supabaseListo  = !!(SUPABASE_URL && SUPABASE_KEY);
@@ -64,10 +74,10 @@ async function subirImagen(archivo, prefijo, usuarioId, urlBase) {
   });
 
   if (!respuesta.ok) {
-    const datos = await respuesta.json().catch(() => ({}));
-    const detalle = datos.message || datos.error || `estado ${respuesta.status}`;
-    console.error('[Almacenamiento] Error al subir a Supabase:', detalle);
-    const error = new Error(`No se pudo guardar la imagen (${detalle})`);
+    // El mensaje que devuelve Supabase no se escribe en el registro ni se
+    // reenvía al cliente, solo el código de estado HTTP (RC-013, regla S5145).
+    console.error(`[Almacenamiento] Error al subir a Supabase: estado ${respuesta.status}`);
+    const error = new Error(`No se pudo guardar la imagen (estado ${respuesta.status})`);
     error.status = 502;
     throw error;
   }
@@ -75,4 +85,4 @@ async function subirImagen(archivo, prefijo, usuarioId, urlBase) {
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${nombre}`;
 }
 
-module.exports = { subirImagen };
+module.exports = { subirImagen, quitarBarrasFinales };

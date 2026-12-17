@@ -22,7 +22,7 @@ const validarRegistro = [
   // esa ubicación es la que luego un admin valida para mostrarla en /mapa.
   body('latitud').custom((value, { req }) => {
     if (['refugio', 'veterinaria'].includes(req.body.tipoUsuario)) {
-      if (value === undefined || value === null || value === '' || isNaN(parseFloat(value))) {
+      if (value === undefined || value === null || value === '' || Number.isNaN(Number.parseFloat(value))) {
         throw new Error('Debes marcar la ubicación en el mapa');
       }
     }
@@ -30,7 +30,7 @@ const validarRegistro = [
   }),
   body('longitud').custom((value, { req }) => {
     if (['refugio', 'veterinaria'].includes(req.body.tipoUsuario)) {
-      if (value === undefined || value === null || value === '' || isNaN(parseFloat(value))) {
+      if (value === undefined || value === null || value === '' || Number.isNaN(Number.parseFloat(value))) {
         throw new Error('Debes marcar la ubicación en el mapa');
       }
     }

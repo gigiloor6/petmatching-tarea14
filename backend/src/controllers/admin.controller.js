@@ -108,8 +108,8 @@ const ControladorAdministrador = {
       const { pagina = 1, limite = 20, buscar = '' } = req.query;
 
       const resultado = await ServicioAdministrador.obtenerUsuarios({
-        pagina: parseInt(pagina),
-        limite: parseInt(limite),
+        pagina: Number.parseInt(pagina),
+        limite: Number.parseInt(limite),
         buscar,
       });
 
@@ -123,7 +123,7 @@ const ControladorAdministrador = {
   obtenerUsuarioPorId: async (req, res) => {
     try {
       const datos = await ServicioAdministrador.obtenerUsuarioPorId(
-        parseInt(req.params.id)
+        Number.parseInt(req.params.id)
       );
       return res.json(datos);
     } catch (error) {
@@ -134,7 +134,7 @@ const ControladorAdministrador = {
 
   bloquearUsuario: async (req, res) => {
     try {
-      await ServicioAdministrador.bloquearUsuario(parseInt(req.params.id));
+      await ServicioAdministrador.bloquearUsuario(Number.parseInt(req.params.id));
       return res.json({ mensaje: 'Usuario bloqueado' });
     } catch (error) {
       console.error(error);
@@ -144,7 +144,7 @@ const ControladorAdministrador = {
 
   desbloquearUsuario: async (req, res) => {
     try {
-      await ServicioAdministrador.desbloquearUsuario(parseInt(req.params.id));
+      await ServicioAdministrador.desbloquearUsuario(Number.parseInt(req.params.id));
       return res.json({ mensaje: 'Usuario desbloqueado' });
     } catch (error) {
       console.error(error);
@@ -154,7 +154,7 @@ const ControladorAdministrador = {
 
   eliminarUsuario: async (req, res) => {
     try {
-      await ServicioAdministrador.eliminarUsuario(parseInt(req.params.id));
+      await ServicioAdministrador.eliminarUsuario(Number.parseInt(req.params.id));
       return res.json({ mensaje: 'Usuario eliminado' });
     } catch (error) {
       console.error(error);
@@ -168,8 +168,8 @@ const ControladorAdministrador = {
       const { pagina = 1, limite = 20, buscar = '' } = req.query;
 
       const resultado = await ServicioAdministrador.obtenerPublicaciones({
-        pagina: parseInt(pagina),
-        limite: parseInt(limite),
+        pagina: Number.parseInt(pagina),
+        limite: Number.parseInt(limite),
         buscar,
       });
 
@@ -182,7 +182,7 @@ const ControladorAdministrador = {
 
   eliminarPublicacion: async (req, res) => {
     try {
-      await ServicioAdministrador.eliminarPublicacion(parseInt(req.params.id));
+      await ServicioAdministrador.eliminarPublicacion(Number.parseInt(req.params.id));
       return res.json({ mensaje: 'Publicación eliminada' });
     } catch (error) {
       console.error(error);
@@ -196,8 +196,8 @@ const ControladorAdministrador = {
       const { pagina = 1, limite = 20, estado = '', buscar = '' } = req.query;
 
       const resultado = await ServicioAdministrador.obtenerMascotas({
-        pagina: parseInt(pagina),
-        limite: parseInt(limite),
+        pagina: Number.parseInt(pagina),
+        limite: Number.parseInt(limite),
         estado,
         buscar,
       });
@@ -211,7 +211,7 @@ const ControladorAdministrador = {
 
   eliminarMascota: async (req, res) => {
     try {
-      await ServicioAdministrador.eliminarMascota(parseInt(req.params.id));
+      await ServicioAdministrador.eliminarMascota(Number.parseInt(req.params.id));
       return res.json({ mensaje: 'Mascota eliminada' });
     } catch (error) {
       console.error(error);
@@ -226,8 +226,8 @@ const ControladorAdministrador = {
       const { pagina = 1, limite = 20, estado = '', tipoContenido = '' } = req.query;
 
       const resultado = await ServicioReportes.listar({
-        pagina: parseInt(pagina),
-        limite: parseInt(limite),
+        pagina: Number.parseInt(pagina),
+        limite: Number.parseInt(limite),
         estado,
         tipoContenido,
       });
@@ -303,8 +303,8 @@ const ControladorAdministrador = {
       const { pagina = 1, limite = 20 } = req.query;
 
       const datos = await ServicioAdministrador.obtenerLugaresPendientes({
-        pagina: parseInt(pagina),
-        limite: parseInt(limite),
+        pagina: Number.parseInt(pagina),
+        limite: Number.parseInt(limite),
       });
 
       return res.json(datos);
@@ -317,7 +317,7 @@ const ControladorAdministrador = {
   verificarLugar: async (req, res) => {
     try {
       const datos = await ServicioAdministrador.verificarLugar(
-        parseInt(req.params.id)
+        Number.parseInt(req.params.id)
       );
       return res.json(datos);
     } catch (error) {
@@ -328,7 +328,7 @@ const ControladorAdministrador = {
 
   rechazarLugar: async (req, res) => {
     try {
-      await ServicioAdministrador.rechazarLugar(parseInt(req.params.id));
+      await ServicioAdministrador.rechazarLugar(Number.parseInt(req.params.id));
       return res.json({ mensaje: 'Solicitud rechazada' });
     } catch (error) {
       console.error(error);

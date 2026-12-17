@@ -4,8 +4,8 @@ const ControladorNotificacion = {
 
   async obtenerMias(req, res) {
     try {
-      const pagina  = parseInt(req.query.page)  || 1;
-      const limite  = parseInt(req.query.limit) || 20;
+      const pagina  = Number.parseInt(req.query.page)  || 1;
+      const limite  = Number.parseInt(req.query.limit) || 20;
       const resultado = await ServicioNotificacion.obtenerMias({
         usuario_id: req.user.id,
         page: pagina,
@@ -31,7 +31,7 @@ const ControladorNotificacion = {
   async marcarLeida(req, res) {
     try {
       const notificacion = await ServicioNotificacion.marcarLeida(
-        parseInt(req.params.id),
+        Number.parseInt(req.params.id),
         req.user.id
       );
       return res.json(notificacion);
@@ -53,7 +53,7 @@ const ControladorNotificacion = {
 
   async eliminar(req, res) {
     try {
-      await ServicioNotificacion.eliminar(parseInt(req.params.id), req.user.id);
+      await ServicioNotificacion.eliminar(Number.parseInt(req.params.id), req.user.id);
       return res.json({ mensaje: 'Notificación eliminada' });
     } catch (err) {
       console.error(err);

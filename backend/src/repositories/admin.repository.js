@@ -167,7 +167,7 @@ WHERE (
     vp.email ILIKE '%' || $1 || '%' OR
     (vp.nombre_principal || ' ' || COALESCE(vp.apellidos, '')) ILIKE '%' || $1 || '%'
 );`, [buscar]);
-    return parseInt(filas[0].count, 10);
+    return Number.parseInt(filas[0].count, 10);
   },
 
   obtenerUsuarioPorId: async (id) => {
@@ -228,7 +228,7 @@ WHERE (
     vp.contenido ILIKE '%' || $1 || '%' OR
     vp.autor     ILIKE '%' || $1 || '%'
 );`, [buscar]);
-    return parseInt(filas[0].count, 10);
+    return Number.parseInt(filas[0].count, 10);
   },
 
   eliminarPublicacion: async (id) => { await conexionBaseDatos.query(`DELETE FROM publicaciones WHERE id = $1;
@@ -272,7 +272,7 @@ WHERE ($1 = '' OR vm.estado::text = $1)
     vm.raza_nombre  ILIKE '%' || $2 || '%' OR
     vm.dueno_nombre ILIKE '%' || $2 || '%'
   );`, [estado, buscar]);
-    return parseInt(filas[0].count, 10);
+    return Number.parseInt(filas[0].count, 10);
   },
 
   eliminarMascota: async (id) => { await conexionBaseDatos.query(`DELETE FROM mascotas WHERE id = $1;
@@ -307,7 +307,7 @@ LIMIT $2 OFFSET $3;`, [buscar, limite, desplazamiento]);
 
   contarTodosReportes: async () => {
     const { rows: filas } = await conexionBaseDatos.query(`SELECT COUNT(*) FROM publicaciones_busqueda;`);
-    return parseInt(filas[0].count, 10);
+    return Number.parseInt(filas[0].count, 10);
   },
 
   actualizarEstadoReporte: async (id, estado) => {
@@ -342,7 +342,7 @@ LIMIT $1 OFFSET $2;`, [limite, desplazamiento]);
 
   contarLugaresPendientes: async () => {
     const { rows: filas } = await conexionBaseDatos.query(`SELECT COUNT(*) FROM lugares WHERE verificado = FALSE;`);
-    return parseInt(filas[0].count, 10);
+    return Number.parseInt(filas[0].count, 10);
   },
 
   verificarLugar: async (id) => {

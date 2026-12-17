@@ -13,6 +13,47 @@ const { obtenerOrigenesPermitidos } = require('../config/origenes.config');
  * el socket solo se usa para *avisar* a la otra persona en tiempo real,
  * más los eventos que no necesitan persistirse (escribiendo…, en línea).
  */
+
+/**
+ * Ejecuta una operación de sala de Socket.io sin dejar promesas sueltas.
+ * socket.join y socket.leave pueden devolver una promesa según el adaptador.
+ * Si esa promesa falla, el error se registra en lugar de quedar sin manejar
+ * y detener el proceso (RC-011, regla S9383 de SonarQube).
+ */
+function ejecutarOperacionSala(operacion, descripcion) {
+  Promise.resolve(operacion).catch((error) => {
+    console.error(`[Chat] No se pudo ${descripcion}:`, error.message);
+  });
+}
+
+/** Registra los eventos de un socket ya autenticado. */
+function registrarEventosSocket(socket) {
+  ejecutarOperacionSala(socket.join(`usuario:${socket.usuarioId}`), 'unir al usuario a su sala');
+
+  socket.on('conversacion:unirse', async (conversacionId) => {
+    try {
+      const esMiembro = await RepositorioConversacion.esParticipante(conversacionId, socket.usuarioId);
+      if (!esMiembro) return;
+      await socket.join(`conversacion:${conversacionId}`);
+    } catch (error) {
+      console.error('[Chat] No se pudo unir a la conversación:', error.message);
+    }
+  });
+
+  socket.on('conversacion:salir', (conversacionId) => {
+    ejecutarOperacionSala(socket.leave(`conversacion:${conversacionId}`), 'salir de la conversación');
+  });
+
+  // "Escribiendo…" — no se persiste, solo se retransmite a la sala.
+  socket.on('conversacion:escribiendo', ({ conversacionId, escribiendo }) => {
+    socket.to(`conversacion:${conversacionId}`).emit('conversacion:escribiendo', {
+      conversacionId,
+      usuarioId: socket.usuarioId,
+      escribiendo: !!escribiendo,
+    });
+  });
+}
+
 function inicializarSocketChat(servidorHttp, app) {
   const io = new Server(servidorHttp, {
     cors: {
@@ -34,28 +75,7 @@ function inicializarSocketChat(servidorHttp, app) {
     }
   });
 
-  io.on('connection', (socket) => {
-    socket.join(`usuario:${socket.usuarioId}`);
-
-    socket.on('conversacion:unirse', async (conversacionId) => {
-      const esMiembro = await RepositorioConversacion.esParticipante(conversacionId, socket.usuarioId);
-      if (!esMiembro) return;
-      socket.join(`conversacion:${conversacionId}`);
-    });
-
-    socket.on('conversacion:salir', (conversacionId) => {
-      socket.leave(`conversacion:${conversacionId}`);
-    });
-
-    // "Escribiendo…" — no se persiste, solo se retransmite a la sala.
-    socket.on('conversacion:escribiendo', ({ conversacionId, escribiendo }) => {
-      socket.to(`conversacion:${conversacionId}`).emit('conversacion:escribiendo', {
-        conversacionId,
-        usuarioId: socket.usuarioId,
-        escribiendo: !!escribiendo,
-      });
-    });
-  });
+  io.on('connection', (socket) => registrarEventosSocket(socket));
 
   // API que usan los controllers para avisar eventos que sí se persistieron
   // vía REST (así el guardado en base de datos no depende de que el socket
@@ -77,3 +97,4 @@ function inicializarSocketChat(servidorHttp, app) {
 }
 
 module.exports = inicializarSocketChat;
+module.exports.registrarEventosSocket = registrarEventosSocket;

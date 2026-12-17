@@ -111,7 +111,7 @@ LIMIT $1 OFFSET $2;`, [limite, desplazamiento, usuarioActualId]);
 FROM publicaciones p
 JOIN usuarios u ON u.id = p.usuario_id
 WHERE u.estado = 'activo';`);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   buscarPorId: async (id, usuarioActualId = null) => {
@@ -178,7 +178,7 @@ LIMIT $2 OFFSET $3;`, [usuario_id, limite, desplazamiento, usuarioActualId]);
 FROM publicaciones p
 JOIN usuarios u ON u.id = p.usuario_id
 WHERE p.usuario_id = $1 AND u.estado = 'activo';`, [usuario_id]);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   buscarPorTipo: async (tipo, { limite = 10, desplazamiento = 0, usuarioActualId = null }) => {
@@ -210,7 +210,7 @@ LIMIT $2 OFFSET $3;`, [tipo, limite, desplazamiento, usuarioActualId]);
 FROM publicaciones p
 JOIN usuarios u ON u.id = p.usuario_id
 WHERE p.tipo = $1 AND u.estado = 'activo';`, [tipo]);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   actualizar: async (id, usuario_id, { contenido, imagen }) => {
@@ -322,7 +322,7 @@ LIMIT $2 OFFSET $3;`, [publicacion_id, limite, desplazamiento, usuarioActualId])
 
   contarPorPublicacion: async (publicacion_id) => {
     const { rows } = await pool.query(`SELECT COUNT(*) FROM comentarios WHERE publicacion_id = $1;`, [publicacion_id]);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   buscarPorId: async (id) => {

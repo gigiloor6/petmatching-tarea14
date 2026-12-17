@@ -1,4 +1,5 @@
 require('dotenv').config();
+const crypto = require('crypto');
 
 // Envío de correos con la API HTTPS de Resend (no usa SMTP, así que funciona
 // en hosts gratuitos como Render que bloquean los puertos SMTP).
@@ -20,13 +21,16 @@ const NOMBRE_REMITENTE = process.env.MAIL_FROM_NAME || process.env.SMTP_FROM_NAM
 // Sin dominio verificado en Resend, el único remitente permitido es onboarding@resend.dev
 const CORREO_REMITENTE = process.env.RESEND_FROM || 'onboarding@resend.dev';
 
-/** Genera un código numérico de 6 dígitos, ej: "042917" (se usa para recuperar contraseña) */
+/**
+ * Genera un código numérico de 6 dígitos para recuperar la contraseña.
+ * Usa crypto.randomInt, un generador criptográficamente seguro, para que el
+ * código no se pueda predecir (RC-010, regla S2245 de SonarQube).
+ */
 function generarCodigo() {
-  return String(Math.floor(100000 + Math.random() * 900000));
+  return String(crypto.randomInt(100000, 1000000));
 }
 
 /** Genera un token largo y aleatorio para el link de verificación de correo. */
-const crypto = require('crypto');
 function generarTokenVerificacion() {
   return crypto.randomBytes(32).toString('hex');
 }
@@ -71,7 +75,9 @@ async function enviarCorreo({ para, asunto, html }) {
       }
 
       ultimoError = new Error(datos.message || `Resend respondió con estado ${respuesta.status}`);
-      console.error(`[Correo] Intento ${intento}/${intentosMaximos} fallido al enviar a ${para}:`, ultimoError.message);
+      // El mensaje que devuelve el servicio externo no se escribe en el registro,
+      // solo el código de estado HTTP (RC-013, regla S5145 de SonarQube).
+      console.error(`[Correo] Intento ${intento}/${intentosMaximos} fallido al enviar a ${para}: Resend respondió con estado ${respuesta.status}`);
 
       // Errores 4xx (clave inválida, dominio sin verificar, destinatario no permitido...)
       // no se arreglan reintentando. Solo se reintenta en 429 y 5xx.
