@@ -64,10 +64,10 @@ async function subirImagen(archivo, prefijo, usuarioId, urlBase) {
   });
 
   if (!respuesta.ok) {
-    const datos = await respuesta.json().catch(() => ({}));
-    const detalle = datos.message || datos.error || `estado ${respuesta.status}`;
-    console.error('[Almacenamiento] Error al subir a Supabase:', detalle);
-    const error = new Error(`No se pudo guardar la imagen (${detalle})`);
+    // El mensaje que devuelve Supabase no se escribe en el registro ni se
+    // reenvía al cliente, solo el código de estado HTTP (RC-013, regla S5145).
+    console.error(`[Almacenamiento] Error al subir a Supabase: estado ${respuesta.status}`);
+    const error = new Error(`No se pudo guardar la imagen (estado ${respuesta.status})`);
     error.status = 502;
     throw error;
   }

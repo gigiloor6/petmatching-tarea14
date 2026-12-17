@@ -75,7 +75,9 @@ async function enviarCorreo({ para, asunto, html }) {
       }
 
       ultimoError = new Error(datos.message || `Resend respondió con estado ${respuesta.status}`);
-      console.error(`[Correo] Intento ${intento}/${intentosMaximos} fallido al enviar a ${para}:`, ultimoError.message);
+      // El mensaje que devuelve el servicio externo no se escribe en el registro,
+      // solo el código de estado HTTP (RC-013, regla S5145 de SonarQube).
+      console.error(`[Correo] Intento ${intento}/${intentosMaximos} fallido al enviar a ${para}: Resend respondió con estado ${respuesta.status}`);
 
       // Errores 4xx (clave inválida, dominio sin verificar, destinatario no permitido...)
       // no se arreglan reintentando. Solo se reintenta en 429 y 5xx.
