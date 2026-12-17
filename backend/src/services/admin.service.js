@@ -91,40 +91,40 @@ const ServicioAdministrador = {
   obtenerEstadisticas: async () => {
     const datos = await RepositorioAdministrador.obtenerEstadisticasPanel();
     return {
-      totalUsuarios:      parseInt(datos.total_usuarios),
-      totalPersonas:      parseInt(datos.total_personas),
-      totalRefugios:      parseInt(datos.total_refugios),
-      totalVeterinarias:  parseInt(datos.total_veterinarias),
-      totalPublicaciones: parseInt(datos.total_publicaciones),
-      totalMascotas:      parseInt(datos.total_mascotas),
-      totalAdoptadas:     parseInt(datos.total_adoptadas),
-      reportesPendientes: parseInt(datos.reportes_pendientes),
+      totalUsuarios:      Number.parseInt(datos.total_usuarios),
+      totalPersonas:      Number.parseInt(datos.total_personas),
+      totalRefugios:      Number.parseInt(datos.total_refugios),
+      totalVeterinarias:  Number.parseInt(datos.total_veterinarias),
+      totalPublicaciones: Number.parseInt(datos.total_publicaciones),
+      totalMascotas:      Number.parseInt(datos.total_mascotas),
+      totalAdoptadas:     Number.parseInt(datos.total_adoptadas),
+      reportesPendientes: Number.parseInt(datos.reportes_pendientes),
     };
   },
 
   obtenerUsuariosPorTipo: async () => {
     const filas = await RepositorioAdministrador.obtenerUsuariosPorTipo();
-    return filas.map(f => ({ tipo: f.tipo, total: parseInt(f.total) }));
+    return filas.map(f => ({ tipo: f.tipo, total: Number.parseInt(f.total) }));
   },
 
   obtenerPublicacionesPorMes: async () => {
     const filas = await RepositorioAdministrador.obtenerPublicacionesPorMes();
-    return filas.map(f => ({ mes: f.mes, total: parseInt(f.total) }));
+    return filas.map(f => ({ mes: f.mes, total: Number.parseInt(f.total) }));
   },
 
   obtenerMascotasPorEstado: async () => {
     const filas = await RepositorioAdministrador.obtenerMascotasPorEstado();
-    return filas.map(f => ({ estado: f.estado, total: parseInt(f.total) }));
+    return filas.map(f => ({ estado: f.estado, total: Number.parseInt(f.total) }));
   },
 
   obtenerMejoresRefugios: async () => {
     const filas = await RepositorioAdministrador.obtenerMejoresRefugios();
-    return filas.map(f => ({ nombre: f.nombre, total: parseInt(f.total) }));
+    return filas.map(f => ({ nombre: f.nombre, total: Number.parseInt(f.total) }));
   },
 
   obtenerCrecimientoUsuarios: async () => {
     const filas = await RepositorioAdministrador.obtenerCrecimientoUsuarios();
-    return filas.map(f => ({ fecha: f.fecha, total: parseInt(f.total) }));
+    return filas.map(f => ({ fecha: f.fecha, total: Number.parseInt(f.total) }));
   },
 
   // ── Usuarios ───────────────────────────────────────────────────
@@ -179,8 +179,8 @@ const ServicioAdministrador = {
         tipoPublicacion:  p.tipo_publicacion,
         contenido:        p.contenido,
         imagen:           p.imagen,
-        likesCount:  parseInt(p.likes_count)       || 0,
-        comentariosCount: parseInt(p.comentarios_count) || 0,
+        likesCount:  Number.parseInt(p.likes_count)       || 0,
+        comentariosCount: Number.parseInt(p.comentarios_count) || 0,
         creadoEn:         p.creado_en,
       })),
       total, pagina, limite,

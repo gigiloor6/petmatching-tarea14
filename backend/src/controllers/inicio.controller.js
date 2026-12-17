@@ -32,8 +32,8 @@ const ControladorInicio = {
 
   async obtenerFeed(req, res) {
     try {
-      const pagina = parseInt(req.query.pagina) || 1;
-      const limite = parseInt(req.query.limite) || 10;
+      const pagina = Number.parseInt(req.query.pagina) || 1;
+      const limite = Number.parseInt(req.query.limite) || 10;
 
       const resultado = await ServicioInicio.obtenerFeed({
         pagina,

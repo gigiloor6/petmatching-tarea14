@@ -168,7 +168,7 @@ LIMIT 50;`, [conversacion_id, usuario_id, texto]);
 JOIN conversaciones c ON c.id = m.conversacion_id
 WHERE m.conversacion_id = $1
   AND NOT (CASE WHEN c.usuario1_id = $2 THEN m.eliminado_para_usuario1 ELSE m.eliminado_para_usuario2 END);`, [conversacion_id, usuario_id]);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   marcarComoLeido: async (conversacion_id, usuario_id) => {
@@ -183,7 +183,7 @@ RETURNING id;`, [conversacion_id, usuario_id]);
     const { rows } = await pool.query(`SELECT COALESCE(SUM(no_leidos), 0) AS count
 FROM ${FRAG.MENSAJES_NO_LEIDOS}
 WHERE conversacion_id = $1 AND enviado_por != $2;`, [conversacion_id, usuario_id]);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   editar: async (id, usuario_id, contenidoNuevo) => {

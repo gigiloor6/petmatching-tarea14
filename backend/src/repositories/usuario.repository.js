@@ -231,7 +231,7 @@ WHERE vp.tipo_usuario <> 'admin'
     vp.ciudad ILIKE '%' || $1 || '%'
   )
   AND ($3::tipo_usuario IS NULL OR vp.tipo_usuario = $3::tipo_usuario);`, [q, usuarioId, tipoUsuario]);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   // ── Eliminación real de cuenta ──────────────────────────────────────

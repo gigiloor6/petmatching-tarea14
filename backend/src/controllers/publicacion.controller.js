@@ -42,8 +42,8 @@ const ControladorPublicacion = {
 
   async obtenerPublicaciones(req, res) {
     try {
-      const pagina = parseInt(req.query.pagina) || 1;
-      const limite = parseInt(req.query.limite) || 10;
+      const pagina = Number.parseInt(req.query.pagina) || 1;
+      const limite = Number.parseInt(req.query.limite) || 10;
       const resultado = await ServicioPublicacion.obtenerPublicaciones({ pagina, limite }, req.user.id);
       // Ajusta el formato de las publicaciones.
       resultado.posts = resultado.posts.map(normalizarPublicacion);
@@ -56,7 +56,7 @@ const ControladorPublicacion = {
 
   async obtenerPublicacionPorId(req, res) {
     try {
-      const publicacion = await ServicioPublicacion.obtenerPublicacionPorId(parseInt(req.params.id), req.user.id);
+      const publicacion = await ServicioPublicacion.obtenerPublicacionPorId(Number.parseInt(req.params.id), req.user.id);
       return res.json(normalizarPublicacion(publicacion));
     } catch (err) {
       console.error(err);
@@ -66,9 +66,9 @@ const ControladorPublicacion = {
 
   async obtenerPublicacionesPorUsuario(req, res) {
     try {
-      const pagina = parseInt(req.query.pagina) || 1;
-      const limite = parseInt(req.query.limite) || 10;
-      const resultado = await ServicioPublicacion.obtenerPublicacionesPorUsuario(parseInt(req.params.usuarioId), { pagina, limite }, req.user.id);
+      const pagina = Number.parseInt(req.query.pagina) || 1;
+      const limite = Number.parseInt(req.query.limite) || 10;
+      const resultado = await ServicioPublicacion.obtenerPublicacionesPorUsuario(Number.parseInt(req.params.usuarioId), { pagina, limite }, req.user.id);
       resultado.posts = resultado.posts.map(normalizarPublicacion);
       return res.json(resultado);
     } catch (err) {
@@ -79,8 +79,8 @@ const ControladorPublicacion = {
 
   async obtenerPublicacionesPorTipo(req, res) {
     try {
-      const pagina = parseInt(req.query.pagina) || 1;
-      const limite = parseInt(req.query.limite) || 10;
+      const pagina = Number.parseInt(req.query.pagina) || 1;
+      const limite = Number.parseInt(req.query.limite) || 10;
       const resultado = await ServicioPublicacion.obtenerPublicacionesPorTipo(req.params.tipo, { pagina, limite }, req.user.id);
       resultado.posts = resultado.posts.map(normalizarPublicacion);
       return res.json(resultado);
@@ -92,7 +92,7 @@ const ControladorPublicacion = {
 
   async actualizarPublicacion(req, res) {
     try {
-      const publicacionActualizada = await ServicioPublicacion.actualizarPublicacion(parseInt(req.params.id), req.user.id, req.body);
+      const publicacionActualizada = await ServicioPublicacion.actualizarPublicacion(Number.parseInt(req.params.id), req.user.id, req.body);
       return res.json(normalizarPublicacion(publicacionActualizada));
     } catch (err) {
       console.error(err);
@@ -103,7 +103,7 @@ const ControladorPublicacion = {
   async eliminarPublicacion(req, res) {
     try {
       const esAdmin = req.user.tipoUsuario === 'admin';
-      await ServicioPublicacion.eliminarPublicacion(parseInt(req.params.id), req.user.id, esAdmin);
+      await ServicioPublicacion.eliminarPublicacion(Number.parseInt(req.params.id), req.user.id, esAdmin);
       return res.json({ mensaje: 'Publicación eliminada' });
     } catch (err) {
       console.error(err);
@@ -113,7 +113,7 @@ const ControladorPublicacion = {
 
   async darQuitarLike(req, res) {
     try {
-      const resultado = await ServicioPublicacion.darQuitarLike(parseInt(req.params.id), req.user.id);
+      const resultado = await ServicioPublicacion.darQuitarLike(Number.parseInt(req.params.id), req.user.id);
       return res.json(resultado);
     } catch (err) {
       console.error(err);
@@ -124,8 +124,8 @@ const ControladorPublicacion = {
   async agregarComentario(req, res) {
     try {
       const comentario = await ServicioPublicacion.agregarComentario(
-        parseInt(req.params.id), req.user.id, req.body.contenido,
-        req.body.parent_comentario_id ? parseInt(req.body.parent_comentario_id) : null
+        Number.parseInt(req.params.id), req.user.id, req.body.contenido,
+        req.body.parent_comentario_id ? Number.parseInt(req.body.parent_comentario_id) : null
       );
       return res.status(201).json(comentario);
     } catch (err) {
@@ -136,9 +136,9 @@ const ControladorPublicacion = {
 
   async obtenerComentarios(req, res) {
     try {
-      const pagina = parseInt(req.query.pagina) || 1;
-      const limite = parseInt(req.query.limite) || 20;
-      const resultado = await ServicioPublicacion.obtenerComentarios(parseInt(req.params.id), { pagina, limite }, req.user.id);
+      const pagina = Number.parseInt(req.query.pagina) || 1;
+      const limite = Number.parseInt(req.query.limite) || 20;
+      const resultado = await ServicioPublicacion.obtenerComentarios(Number.parseInt(req.params.id), { pagina, limite }, req.user.id);
       return res.json(resultado);
     } catch (err) {
       console.error(err);
@@ -149,7 +149,7 @@ const ControladorPublicacion = {
   async eliminarComentario(req, res) {
     try {
       await ServicioPublicacion.eliminarComentario(
-        parseInt(req.params.comentarioId), req.user.id, parseInt(req.params.id)
+        Number.parseInt(req.params.comentarioId), req.user.id, Number.parseInt(req.params.id)
       );
       return res.json({ mensaje: 'Comentario eliminado' });
     } catch (err) {
@@ -160,7 +160,7 @@ const ControladorPublicacion = {
 
   async darQuitarLikeComentario(req, res) {
     try {
-      const resultado = await ServicioPublicacion.darQuitarLikeComentario(parseInt(req.params.comentarioId), req.user.id);
+      const resultado = await ServicioPublicacion.darQuitarLikeComentario(Number.parseInt(req.params.comentarioId), req.user.id);
       return res.json(resultado);
     } catch (err) {
       console.error(err);

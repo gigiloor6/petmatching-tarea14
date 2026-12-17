@@ -23,7 +23,7 @@ const ControladorUsuario = {
   async obtenerPerfil(req, res) {
     try {
       const perfil = await ServicioUsuario.obtenerPerfil(
-        parseInt(req.params.id)
+        Number.parseInt(req.params.id)
       );
 
       return res.json(convertirACamelCase(perfil));
@@ -96,8 +96,8 @@ const ControladorUsuario = {
     try {
       const q = req.query.q || '';
       const tipoUsuario = req.query.tipoUsuario || null;
-      const pagina = parseInt(req.query.page) || 1;
-      const limite = parseInt(req.query.limit) || 12;
+      const pagina = Number.parseInt(req.query.page) || 1;
+      const limite = Number.parseInt(req.query.limit) || 12;
 
       const resultado = await ServicioUsuario.buscar({
         q,

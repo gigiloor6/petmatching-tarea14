@@ -38,7 +38,7 @@ LIMIT 1;`,
       `SELECT COUNT(*) FROM seguidores WHERE seguido_id = $1;`,
       [usuario_id]
     );
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   contarSiguiendo: async (usuario_id) => {
@@ -46,7 +46,7 @@ LIMIT 1;`,
       `SELECT COUNT(*) FROM seguidores WHERE seguidor_id = $1;`,
       [usuario_id]
     );
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   obtenerSeguidores: async (usuario_id, { limit = 20, offset = 0 } = {}) => {

@@ -38,7 +38,7 @@ LIMIT $2 OFFSET $3;`,
       `SELECT COUNT(*) FROM notificaciones WHERE usuario_id = $1;`,
       [usuario_id]
     );
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   contarNoLeidas: async (usuario_id) => {
@@ -46,7 +46,7 @@ LIMIT $2 OFFSET $3;`,
       `SELECT COUNT(*) FROM notificaciones WHERE usuario_id = $1 AND leida = FALSE;`,
       [usuario_id]
     );
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   marcarComoLeida: async (id, usuario_id) => {

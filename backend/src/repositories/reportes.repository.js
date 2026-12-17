@@ -62,7 +62,7 @@ const RepositorioReportes = {
          AND ($2::text = '' OR tipo_contenido = $2::text);`,
       [estado, tipoContenido]
     );
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   buscarPorId: async (id) => {

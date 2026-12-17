@@ -18,8 +18,8 @@ const ControladorMascota = {
 
   async obtenerMascotas(req, res) {
     try {
-      const pagina = parseInt(req.query.page) || 1;
-      const limite = parseInt(req.query.limit) || 10;
+      const pagina = Number.parseInt(req.query.page) || 1;
+      const limite = Number.parseInt(req.query.limit) || 10;
       const resultado = await ServicioMascota.obtenerMascotas({ pagina, limite, });
       return res.json(resultado);
     } catch (err) { console.error(err);
@@ -29,7 +29,7 @@ const ControladorMascota = {
 
   async obtenerMascotaPorId(req, res) {
     try {
-      const mascota = await ServicioMascota.obtenerMascotaPorId(parseInt(req.params.id));
+      const mascota = await ServicioMascota.obtenerMascotaPorId(Number.parseInt(req.params.id));
       return res.json(mascota);
     } catch (err) { console.error(err);
       return res.status(err.status || 500).json({ mensaje: err.message });
@@ -47,7 +47,7 @@ const ControladorMascota = {
 
   async obtenerMascotasPorUsuario(req, res) {
     try {
-      const mascotas = await ServicioMascota.obtenerMascotasPorUsuario(parseInt(req.params.usuarioId));
+      const mascotas = await ServicioMascota.obtenerMascotasPorUsuario(Number.parseInt(req.params.usuarioId));
       return res.json(mascotas);
     } catch (err) { console.error(err);
       return res.status(err.status || 500).json({ mensaje: err.message });
@@ -59,7 +59,7 @@ const ControladorMascota = {
       const urlBase = `${req.protocol}://${req.get('host')}`;
       const fotoPrincipal = req.file ? await Almacenamiento.subirImagen(req.file, 'mascota', req.user.id, urlBase) : undefined;
       const datos = fotoPrincipal ? { ...req.body, foto_principal: fotoPrincipal } : req.body;
-      const mascotaActualizada = await ServicioMascota.actualizarMascota(parseInt(req.params.id), req.user.id, datos);
+      const mascotaActualizada = await ServicioMascota.actualizarMascota(Number.parseInt(req.params.id), req.user.id, datos);
       return res.json(mascotaActualizada);
     } catch (err) { console.error(err);
       return res.status(err.status || 500).json({ mensaje: err.message });
@@ -69,7 +69,7 @@ const ControladorMascota = {
   async eliminarMascota(req, res) {
     try {
       const esAdmin = req.user.tipoUsuario === 'admin';
-      await ServicioMascota.eliminarMascota(parseInt(req.params.id), req.user.id, esAdmin);
+      await ServicioMascota.eliminarMascota(Number.parseInt(req.params.id), req.user.id, esAdmin);
       return res.json({ mensaje: 'Mascota eliminada' });
     } catch (err) { console.error(err);
       return res.status(err.status || 500).json({ mensaje: err.message });
@@ -78,8 +78,8 @@ const ControladorMascota = {
 
   async obtenerMascotasPorEstado(req, res) {
     try {
-      const pagina = parseInt(req.query.page) || 1;
-      const limite = parseInt(req.query.limit) || 10;
+      const pagina = Number.parseInt(req.query.page) || 1;
+      const limite = Number.parseInt(req.query.limit) || 10;
       const resultado = await ServicioMascota.obtenerMascotasPorEstado(req.params.estado, { pagina, limite, });
       return res.json(resultado);
     } catch (err) { console.error(err);
@@ -95,7 +95,7 @@ const ControladorMascota = {
       if (!estado || !estadosValidos.includes(estado)) {
         return res.status(400).json({  mensaje: 'Estado inválido. Usa: disponible, adoptada, perdida, refugio', });
       }
-      const mascotaActualizada = await ServicioMascota.actualizarMascota(parseInt(req.params.id), req.user.id, { estado });
+      const mascotaActualizada = await ServicioMascota.actualizarMascota(Number.parseInt(req.params.id), req.user.id, { estado });
       return res.json(mascotaActualizada);
     } catch (err) { console.error(err);
       return res.status(err.status || 500).json({ mensaje: err.message });
@@ -108,8 +108,8 @@ const ControladorMascota = {
       const textoBusqueda = req.query.q || '';
       const estado = req.query.estado || null;
       const tipo = req.query.tipo || null;
-      const pagina = parseInt(req.query.page) || 1;
-      const limite = parseInt(req.query.limit) || 12;
+      const pagina = Number.parseInt(req.query.page) || 1;
+      const limite = Number.parseInt(req.query.limit) || 12;
       const resultado = await ServicioMascota.buscarMascotas({ textoBusqueda, estado, tipo, pagina, limite, });
       return res.json(resultado);
     } catch (err) { console.error(err);

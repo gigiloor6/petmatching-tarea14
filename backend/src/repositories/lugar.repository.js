@@ -51,7 +51,7 @@ LIMIT $1 OFFSET $2;`, [limite, desplazamiento]);
   // Cuenta la cantidad de lugares verificados.
   contar: async () => {
     const { rows } = await pool.query(`SELECT COUNT(*) FROM lugares WHERE verificado = TRUE;`);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   // Obtiene los lugares filtrados por tipo.
@@ -71,7 +71,7 @@ LIMIT $2 OFFSET $3;`,
   // Cuenta los lugares de un tipo específico.
   contarPorTipo: async (tipo) => {
     const { rows } = await pool.query(`SELECT COUNT(*) FROM lugares WHERE tipo = $1 AND verificado = TRUE;`, [tipo]);
-    return parseInt(rows[0].count, 10);
+    return Number.parseInt(rows[0].count, 10);
   },
 
   // Obtiene todos los lugares verificados para mostrarlos en el mapa.
